@@ -4,7 +4,7 @@
  */
 
 // Configuration
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://10.10.8.22:9000';
+const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://10.10.8.22:6000';
 const NMS_LOGIN_URL = import.meta.env.VITE_NMS_LOGIN_URL || 'https://10.10.8.22/login';
 
 // Auth state management
@@ -148,6 +148,12 @@ export const redirectToNMSLogin = () => {
   // Redirect to NMS login with instructions to return to our login-redirect page
   const monitoringUrl = window.location.origin + '/login-redirect';
   const redirectUrl = encodeURIComponent(monitoringUrl);
+  
+  // Debug: Log the redirect URL
+  console.log('NMS Login URL:', `${NMS_LOGIN_URL}?redirect=${redirectUrl}`);
+  console.log('Redirect URL:', redirectUrl);
+  console.log('Full URL:', `${NMS_LOGIN_URL}?redirect=${redirectUrl}`);
+  
   window.location.href = `${NMS_LOGIN_URL}?redirect=${redirectUrl}`;
 };
 

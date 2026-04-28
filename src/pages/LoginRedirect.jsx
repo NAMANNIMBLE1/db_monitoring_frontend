@@ -46,6 +46,25 @@ const LoginRedirect = () => {
         <button onClick={() => window.location.href = '/'}>
           Go to Dashboard
         </button>
+        <p>Or try manual authentication check:</p>
+        <button onClick={() => {
+          console.log('Manual auth check triggered');
+          // Test API connection
+          fetch('/api/v1/auth/me', {
+            credentials: 'include'
+          }).then(response => {
+            if (response.ok) {
+              window.location.href = '/';
+            } else {
+              alert('Still not authenticated. Please try logging into NMS again.');
+            }
+          }).catch(error => {
+            console.error('Auth check failed:', error);
+            alert('Network error. Please check if backend is running.');
+          });
+        }}>
+          Check Authentication
+        </button>
       </div>
     </div>
   );
